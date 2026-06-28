@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Premium Smart Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:linear-gradient(-45deg,#0f172a,#1e3a8a,#6d28d9,#0ea5e9);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+body::before{
+
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#38bdf8;
+border-radius:50%;
+filter:blur(140px);
+top:-150px;
+left:-150px;
+opacity:.25;
+
+}
+
+body::after{
+
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#9333ea;
+border-radius:50%;
+filter:blur(150px);
+bottom:-150px;
+right:-150px;
+opacity:.25;
+
+}
+
+.container{
+
+width:900px;
+height:640px;
+
+display:grid;
+grid-template-columns:2fr 1fr;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,.2);
+
+border-radius:30px;
+
+overflow:hidden;
+
+box-shadow:0 30px 60px rgba(0,0,0,.45);
+
+}
+
+.left{
+
+padding:30px;
+
+display:flex;
+flex-direction:column;
+
+}
+
+.right{
+
+background:rgba(255,255,255,.05);
+
+padding:25px;
+
+border-left:1px solid rgba(255,255,255,.15);
+
+display:flex;
+flex-direction:column;
+
+}
+
+.title{
+
+font-size:32px;
+font-weight:700;
+color:white;
+text-align:center;
+margin-bottom:20px;
+
+}
+
+.display{
+
+height:90px;
+
+background:white;
+
+border-radius:20px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:flex-end;
+
+padding:20px;
+
+font-size:40px;
+
+font-weight:600;
+
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+margin-bottom:25px;
+
+}
+
+#screen{
+
+width:100%;
+border:none;
+outline:none;
+font-size:40px;
+text-align:right;
+background:transparent;
+
+}
+
+.buttons{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:15px;
+
+}
+
+button{
+
+height:72px;
+
+border:none;
+
+border-radius:18px;
+
+cursor:pointer;
+
+font-size:22px;
+
+font-weight:600;
+
+transition:.25s;
+
+box-shadow:0 8px 18px rgba(0,0,0,.2);
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+}
+
+button:active{
+
+transform:scale(.95);
+
+}
+
+.number{
+
+background:white;
+
+}
+
+.operator{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+.equal{
+
+background:#10b981;
+
+color:white;
+
+grid-row:span 2;
+
+}
+
+.clear{
+
+background:#ef4444;
+
+color:white;
+
+}
+
+.zero{
+
+grid-column:span 2;
+
+}
+
+.history-title{
+
+color:white;
+
+font-size:25px;
+
+font-weight:600;
+
+margin-bottom:20px;
+
+text-align:center;
+
+}
+
+.history{
+
+flex:1;
+
+overflow-y:auto;
+
+padding-right:10px;
+
+}
+
+.item{
+
+background:rgba(255,255,255,.12);
+
+padding:15px;
+
+border-radius:15px;
+
+color:white;
+
+margin-bottom:15px;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.item:hover{
+
+background:rgba(255,255,255,.25);
+
+}
+
+.footer{
+
+margin-top:20px;
+
+color:white;
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:white;
+
+border-radius:20px;
+
+}
+
+@media(max-width:900px){
+
+.container{
+
+width:95%;
+height:auto;
+grid-template-columns:1fr;
+
+}
+
+.right{
+
+height:250px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="title">
+🧮 Premium Smart Calculator
+</div>
+
+<div class="display">
+
+<input id="screen" readonly>
+
+</div>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearScreen()">C</button>
+
+<button class="operator" onclick="press('%')">%</button>
+
+<button class="operator" onclick="back()">⌫</button>
+
+<button class="operator" onclick="press('/')">÷</button>
+
+<button class="number" onclick="press('7')">7</button>
+<button class="number" onclick="press('8')">8</button>
+<button class="number" onclick="press('9')">9</button>
+<button class="operator" onclick="press('*')">×</button>
+
+<button class="number" onclick="press('4')">4</button>
+<button class="number" onclick="press('5')">5</button>
+<button class="number" onclick="press('6')">6</button>
+<button class="operator" onclick="press('-')">−</button>
+
+<button class="number" onclick="press('1')">1</button>
+<button class="number" onclick="press('2')">2</button>
+<button class="number" onclick="press('3')">3</button>
+<button class="operator" onclick="press('+')">+</button>
+
+<button class="number zero" onclick="press('0')">0</button>
+
+<button class="number" onclick="press('.')">.</button>
+
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+<div class="footer">
+
+Modern Glass Calculator<br>
+
+HTML • CSS • JavaScript
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="history-title">
+
+Calculation History
+
+</div>
+
+<div class="history" id="history">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const screen=document.getElementById("screen");
+
+const history=document.getElementById("history");
+
+function press(val){
+
+screen.value+=val;
+
+}
+
+function clearScreen(){
+
+screen.value="";
+
+}
+
+function back(){
+
+screen.value=screen.value.slice(0,-1);
+
+}
+
+function calculate(){
+
+if(screen.value=="") return;
+
+try{
+
+let expression=screen.value;
+
+let result=eval(expression);
+
+let div=document.createElement("div");
+
+div.className="item";
+
+div.innerHTML=
+expression+" = <b>"+result+"</b>";
+
+history.prepend(div);
+
+screen.value=result;
+
+}
+
+catch{
+
+screen.value="Error";
+
+}
+
+}
+
+document.addEventListener("keydown",e=>{
+
+let k=e.key;
+
+if((k>='0'&&k<='9')||
+['+','-','*','/','.','%'].includes(k))
+
+screen.value+=k;
+
+if(k=="Enter") calculate();
+
+if(k=="Backspace") back();
+
+if(k=="Escape") clearScreen();
+
+});
+
+</script>
+
+</body>
+</html>
